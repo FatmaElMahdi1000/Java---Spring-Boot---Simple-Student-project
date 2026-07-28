@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Student Management Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ===================== HEADER ===================== -->
+
+<div class="container-fluid bg-dark text-white shadow">
+
+    <div class="container py-4">
+
+        <div class="d-flex justify-content-center">
+
+            <div class="text-center">
+
+                <h2 class="fw-bold mb-1">
+
+                    <i class="bi bi-mortarboard-fill"></i>
+
+                    Student Management System
+
+                </h2>
+
+                <p class="mb-0 text-light">
+
+                    Learning Project 📚 • Java ☕ • Spring Boot 🍃 • Oracle Database (SQL) 🗄️ • Bootstrap Dashboard 🎨
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ===================== MAIN CONTAINER ===================== -->
+
+<div class="container my-5">
+
+
+    <!-- ===================== STATISTICS ===================== -->
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow stats-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-people-fill display-5 text-primary"></i>
+
+                    <h5 class="mt-3">
+
+                        Total Students
+
+                    </h5>
+
+                    <h2 id="studentsCount">
+
+                        10
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow stats-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-mortarboard-fill display-5 text-success"></i>
+
+                    <h5 class="mt-3">
+
+                        Graduates
+
+                    </h5>
+
+                    <h2>
+
+                        4
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow stats-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-bar-chart-fill display-5 text-warning"></i>
+
+                    <h5 class="mt-3">
+
+                        Average Age
+
+                    </h5>
+
+                    <h2>
+
+                        22
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================== ADD STUDENT ===================== -->
+
+    <div class="card shadow border-0 mb-5">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>
+
+                <i class="bi bi-person-plus-fill"></i>
+
+                Add New Student
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <div class="col-md-5">
+
+                    <label class="form-label">
+
+                        Student Name
+
+                    </label>
+
+                    <input
+                            id="studentName"
+                            class="form-control"
+                            placeholder="Enter student name">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <label class="form-label">
+
+                        Age
+
+                    </label>
+
+                    <input
+                            id="age"
+                            type="number"
+                            class="form-control">
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <label class="form-label">
+
+                        Level
+
+                    </label>
+
+                    <select
+                            id="studentLevel"
+                            class="form-select">
+
+                        <option>Freshman</option>
+                        <option>Sophomore</option>
+                        <option>Junior</option>
+                        <option>Senior</option>
+                        <option>Graduate</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2 d-grid">
+
+                    <label class="form-label invisible">
+
+                        Button
+
+                    </label>
+
+                    <button
+                            id="btnSave"
+                            class="btn btn-success">
+
+                        <i class="bi bi-plus-circle-fill"></i>
+
+                        Save
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================== SEARCH ===================== -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-5">
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-search"></i>
+
+                </span>
+
+                <input
+                        class="form-control"
+                        id="searchStudent"
+                        placeholder="Search student...">
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ================= DELETE MODAL ================= -->
+
+    <div class="modal fade"
+         id="deleteModal"
+         tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header bg-danger text-white">
+
+                    <h5 class="modal-title">
+
+                        <i class="bi bi-trash-fill"></i>
+
+                        Delete Student
+
+                    </h5>
+
+                    <button
+                            type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body text-center">
+
+                    <input
+                            type="hidden"
+                            id="deleteID">
+
+                    <i class="bi bi-exclamation-triangle-fill text-danger display-3"></i>
+
+                    <h4 class="mt-3">
+
+                        Are you sure?
+
+                    </h4>
+
+                    <p>
+
+                        This student will be permanently deleted.
+
+                    </p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                            id="btnDelete"
+                            class="btn btn-danger">
+                        Delete
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ================= EDIT MODAL ================= -->
+
+    <div class="modal fade"
+         id="editModal"
+         tabindex="-1">
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <div class="modal-header bg-warning">
+
+                    <h5 class="modal-title">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        Edit Student
+
+                    </h5>
+
+                    <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input
+                            type="hidden"
+                            id="editID">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Student Name
+
+                        </label>
+
+                        <input
+                                type="text"
+                                id="editName"
+                                class="form-control">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Age
+
+                        </label>
+
+                        <input
+                                type="number"
+                                id="editAge"
+                                class="form-control">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Level
+
+                        </label>
+
+                        <select
+                                id="editLevel"
+                                class="form-select">
+
+                            <option>Freshman</option>
+                            <option>Sophomore</option>
+                            <option>Junior</option>
+                            <option>Senior</option>
+                            <option>Graduate</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button
+                            id="btnUpdate"
+                            class="btn btn-success">
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================== TABLE ===================== -->
+
+    <div class="card border-0 shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4>
+
+                <i class="bi bi-table"></i>
+
+                Students List
+
+            </h4>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Name</th>
+
+                    <th>Age</th>
+
+                    <th>Level</th>
+
+                    <th>Created</th>
+
+                    <th width="180">
+
+                        Actions
+
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="studentsTable">
+
+                <!-- JavaScript will insert students here -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript -->
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

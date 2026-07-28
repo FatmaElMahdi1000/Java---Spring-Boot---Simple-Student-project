@@ -1,0 +1,265 @@
+/* ==========================
+   GENERAL
+========================== */
+
+body {
+    background: #f4f7fc;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* ==========================
+   HEADER
+========================== */
+
+.container-fluid.bg-dark {
+
+    background: linear-gradient(
+            135deg,
+            #0f172a,
+            #1d4ed8
+    ) !important;
+
+}
+
+
+/* ==========================
+   CARDS
+========================== */
+
+.card {
+
+    border-radius: 18px;
+    transition: .35s;
+
+}
+
+.card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 18px 35px rgba(0,0,0,.12);
+
+}
+
+
+/* Statistics Cards */
+
+.stats-card {
+
+    overflow: hidden;
+
+}
+
+.stats-card i {
+
+    transition: .4s;
+
+}
+
+.stats-card:hover i {
+
+    transform: scale(1.2);
+
+}
+
+
+/* ==========================
+   CARD HEADER
+========================== */
+
+.card-header {
+
+    border-top-left-radius: 18px !important;
+
+    border-top-right-radius: 18px !important;
+
+    font-weight: bold;
+
+}
+
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn {
+
+    border-radius: 10px;
+
+    transition: .3s;
+
+}
+
+.btn-success:hover {
+
+    transform: scale(1.05);
+
+}
+
+.btn-warning:hover {
+
+    transform: scale(1.05);
+
+}
+
+.btn-danger:hover {
+
+    transform: scale(1.05);
+
+}
+
+
+/* ==========================
+   FORM
+========================== */
+
+.form-control,
+
+.form-select {
+
+    border-radius: 12px;
+
+    padding: 12px;
+
+}
+
+.form-control:focus,
+
+.form-select:focus {
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 12px rgba(37,99,235,.2);
+
+}
+
+
+/* ==========================
+   TABLE
+========================== */
+
+table {
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+}
+
+thead {
+
+    font-size: 15px;
+
+}
+
+tbody tr {
+
+    transition: .25s;
+
+}
+
+tbody tr:hover {
+
+    background: #eef5ff;
+
+}
+
+
+/* ==========================
+   SEARCH BOX
+========================== */
+
+.input-group-text {
+
+    background: white;
+
+}
+
+#searchStudent {
+
+    border-left: none;
+
+}
+
+
+/* ==========================
+   ICONS
+========================== */
+
+.bi {
+
+    vertical-align: middle;
+
+}
+
+
+/* ==========================
+   TITLES
+========================== */
+
+h2,
+h3,
+h4,
+h5 {
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================
+   TABLE BUTTONS
+========================== */
+
+.action-btn {
+
+    margin-right: 6px;
+
+}
+
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #2563eb;
+
+    border-radius: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: #ececec;
+
+}
+
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width:768px){
+
+    h2{
+
+        font-size:24px;
+
+    }
+
+    .card{
+
+        margin-bottom:20px;
+
+    }
+
+}
